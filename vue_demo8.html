@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VUE Demo 8 — Conditional Rendering (v-if / v-else)</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+</head>
+<body>
+
+  <div id="databinding">
+    <button v-on:click="showdata" v-bind:style="styleobj">Click</button>
+    <span style="font-size:25px;"><b>Main heading showing: {{ show }}</b></span>
+
+    <h1 v-if="show">This is a main heading</h1>
+    <h1 v-else>This is the alternate heading (hidden before click)</h1>
+  </div>
+
+  <script>
+    var vm = new Vue({
+      el: '#databinding',
+      data: {
+        show: true,
+        styleobj: {
+          backgroundColor: '#2196F3',
+          color: '#fff',
+          cursor: 'pointer',
+          padding: '8px 16px',
+          border: 'none'
+        }
+      },
+      methods: {
+        showdata: function() {
+          this.show = !this.show;
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
